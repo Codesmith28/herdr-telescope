@@ -16,18 +16,22 @@ preview** of whatever is selected on the right.
   ↑↓ move   ⏎ go   ^d close pane   esc leave
 ```
 
+This repo follows Herdr's shared-mod layout: the mod is in `mods/telescope/`, with
+`keys.json`, `RECIPE.md` and `preview.png` at the root. The repo topic is `herdr-mod`.
+
 ## Install
 
 ```sh
-./install.sh --bind     # copy into ~/.config/herdr-app/mods/telescope and rebind cmd-p
+./install.sh --bind     # copy into ~/.config/herdr-app/mods/telescope and replace the go-to key
 ./install.sh            # copy only (open it from the command palette: "Telescope: go to…")
 ```
 
-`--bind` backs up `keys.json` to `keys.json.bak-telescope` and changes one line:
-`"cmd-p": "mod.open:picker"` → `"cmd-p": "mod.open:telescope"`. To undo, restore the
-backup (or change that line back). `HERDR_APP_HOME` selects another herdr-app home.
+`--bind` backs up `keys.json` to `keys.json.bak-telescope-<time>` and binds both
+`cmd-p` (macOS) and `ctrl-shift-k` (Linux/Windows) to `mod.open:telescope`, replacing
+the existing picker binding. To undo, restore the backup. `HERDR_APP_HOME` selects
+another herdr-app home.
 
-Hot reload is on: after editing `telescope/main.js`, run `./install.sh` again.
+Hot reload is on: after editing `mods/telescope/main.js`, run `./install.sh` again.
 
 ## Use
 
@@ -40,7 +44,7 @@ are headings the cursor hops over. Enter (or a click on a pane) always lands on 
 | `↑` `↓` / `ctrl-n` `ctrl-p` / `ctrl-j` `ctrl-k` | move between panes |
 | `Enter` or click | go to the pane and focus it |
 | `ctrl-d` | close the selected pane |
-| `esc`, or `cmd-p` again | leave |
+| `esc`, or the open key again | leave |
 
 What is searched: space name, branch, machine; tab name; pane name, program, title,
 folder, branch, and the agent app (so `claude` finds Claude Code panes even when
@@ -54,15 +58,15 @@ name, folder and branch. A spinner means working, `●` blocked or done ("needs 
 "finished"), `○` idle. The `current` chip marks the pane you're in. Colours follow
 the active theme.
 
-Preview: the selected pane's terminal, **in colour**, refreshed every second. It shows the
-bottom of the screen (the last rows that fit; wider lines are cut at the right edge), with
-the real colours (16, 256 and truecolor, using your theme's ANSI palette), bold, dim,
+Preview: the selected pane's terminal, **in colour**, refreshed every second. It shows
+the bottom of the screen (the last rows that fit; wider lines are cut at the right edge),
+with the real colours (16, 256 and truecolor, using your theme's ANSI palette), bold, dim,
 italic, underline, strikethrough, inverse and backgrounds. The focused pane shows its
 cursor. Remote machines work (`machine/tN` addresses).
 
 How: `hc attach --observe` is the core's read-only viewer: it never types and never resizes
 the terminal, and it starts with a full paint of the current screen as VT escape
-sequences. `telescope/vt.js` is a small terminal emulator that replays that stream into
+sequences. `mods/telescope/vt.js` is a small terminal emulator that replays that stream into
 cells, and `main.js` draws them with Herdr's palette and fonts. A snapshot takes about
 0.07 s (the read stops as soon as the paint goes quiet), and every pane is snapshotted in
 the background as soon as Telescope opens, nearest to the selection first, so moving
@@ -91,9 +95,11 @@ on text.
 ## Notes
 
 - It is a mod with an overlay (`mod.json`: a centred dialog, 82% wide and 85% tall).
-- It only touches panes while open, and only to read them; nothing runs in the background.
+- It only touches panes while open, and only to read them; nothing runs in the background
+  once the overlay closes.
 - Mods are trusted code. This one runs `hc get`, `hc read` and `perl` (to start and stop
-  `hc attach --observe`), plus `run(...)` app commands, and reads nothing outside herdr-app.
+  `hc attach --observe`), plus `run(...)` app commands. It reads no files outside herdr-app
+  and makes no network requests.
 - The preview is not a live terminal: it's a snapshot, refreshed every second, so
   nothing in it is clickable or typeable (which is also why it can't disturb a pane).
 - `npm test` (or `node test/vt.test.mjs`) runs the emulator's unit tests.

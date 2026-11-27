@@ -1,0 +1,6 @@
+{
+  "global": {
+    "cmd-p": "mod.open:telescope",
+    "ctrl-shift-k": "mod.open:telescope"
+  }
+}

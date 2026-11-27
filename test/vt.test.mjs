@@ -1,4 +1,4 @@
-import { Screen, BOLD, UNDERLINE } from "../telescope/vt.js";
+import { Screen, BOLD, UNDERLINE } from "../mods/telescope/vt.js";
 let fails = 0;
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) { fails++; console.log("FAIL", name, "\n  got ", JSON.stringify(got), "\n  want", JSON.stringify(want)); } else console.log("ok  ", name); };
 const rows = (s, n) => Array.from({ length: n ?? s.rows }, (_, y) => s.lineText(y));

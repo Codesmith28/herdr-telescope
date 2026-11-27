@@ -187,6 +187,8 @@ export default class Telescope extends View {
     });
     this.input.on("submit", (_e, cx) => this.go(this.model().rows[this.model().selIdx]?.n, cx));
     this.input.focus();
+    if (checking()) return; // a check renders once; don't leave refresh tasks stranded
+
     cx.timer.after(600, () => this.input.focus());
 
     const m = this.model();
