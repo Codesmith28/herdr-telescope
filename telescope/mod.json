@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Telescope",
+  "overlay": { "kind": "dialog", "width": 0.82, "height": 0.85 },
+  "palette": [
+    { "title": "Telescope: go to…", "command": "mod.open", "args": { "name": "telescope" }, "words": "go to find search tree tabs panes spaces jump" }
+  ]
+}
