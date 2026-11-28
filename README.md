@@ -1,4 +1,4 @@
-# herdr-telescope
+# herdr-telescope 🔭
 
 A quick "go to" picker for [Herdr](https://herdr.dev), in the spirit of Neovim's
 Telescope. Search your spaces, tabs and panes, preview the selected terminal in
