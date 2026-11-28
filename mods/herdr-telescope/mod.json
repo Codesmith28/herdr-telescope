@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Herdr Telescope",
+  "overlay": { "kind": "dialog", "width": 0.82, "height": 0.85 },
+  "palette": [
+    { "title": "Herdr Telescope: go to…", "command": "mod.open", "args": { "name": "herdr-telescope" }, "words": "go to find search tree tabs panes spaces jump" }
+  ]
+}

@@ -1,4 +1,4 @@
-// Telescope: a Neovim-telescope style "go to" for Herdr.
+// Herdr Telescope: a Neovim-telescope style "go to" for Herdr.
 //
 // Left:  the whole tree, space > tab > pane, with tree lines, program icons and live
 //        agent status. Only panes can be selected; spaces and tabs are headings.
@@ -8,7 +8,7 @@
 //
 // Keys: type to filter (headings above a match stay, dimmed) · ↑/↓ (or ctrl-n/ctrl-p,
 //       ctrl-j/ctrl-k) move between panes · Enter go · ctrl-d close the pane · Esc leave.
-// Open it with `mod.open:telescope` (bound to cmd-p in keys.json).
+// Open it with `mod.open:herdr-telescope` (bound to cmd-p in keys.json).
 
 import { View, div, svg, image } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, ScrollHandle } from "gpui-base";
@@ -164,7 +164,7 @@ function buildTree() {
   });
 }
 
-export default class Telescope extends View {
+export default class HerdrTelescope extends View {
   init(_props, cx) {
     this.filter = "";
     this.sel = null; // key of the selected node; survives re-renders and reordering
@@ -179,7 +179,7 @@ export default class Telescope extends View {
     this.input = InputState.new({ placeholder: "Search panes by space, tab, program, folder, branch…" });
     this.input.on("change", (_e, cx) => {
       this.filter = this.input.value();
-      if (this.filter.trim()) this.sel = null; // best match first, like telescope
+      if (this.filter.trim()) this.sel = null; // best match first, like Telescope
       const m = this.model();
       this.reveal(m.rows, m.selIdx);
       this.pull(cx);
@@ -692,7 +692,7 @@ export default class Telescope extends View {
     const leftW = Math.max(320, Math.round((W - 28 - 10) * 0.42));
 
     return v_flex()
-      .id("telescope")
+      .id("herdr-telescope")
       .track_focus(this.handle)
       .size_full()
       .p(14)

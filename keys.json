@@ -1,6 +1,6 @@
 {
   "global": {
-    "cmd-p": "mod.open:telescope",
-    "ctrl-shift-k": "mod.open:telescope"
+    "cmd-p": "mod.open:herdr-telescope",
+    "ctrl-shift-k": "mod.open:herdr-telescope"
   }
 }

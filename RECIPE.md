@@ -1,11 +1,11 @@
-# Telescope
+# Herdr Telescope
 
 A go-to overlay for Herdr that turns the whole window into a fuzzy finder: a prompt and
 a tree of every space, tab and pane on the left, and a colour preview of the selected
 pane's terminal on the right. Opening it with the go-to key replaces the old picker;
 Enter lands on the chosen pane and the overlay disappears.
 
-![Telescope](preview.png)
+![Herdr Telescope](preview.png)
 
 ## What you see
 
@@ -44,8 +44,8 @@ Interface sizes scale with `ui_font_size` (13 = 1x); the preview's line height f
 
 ## How it behaves
 
-Opened with `mod.open:telescope` — bound to `cmd-p` on macOS and `ctrl-shift-k` elsewhere —
-or from the command-palette entry "Telescope: go to…". Opening it again closes it.
+Opened with `mod.open:herdr-telescope` — bound to `cmd-p` on macOS and `ctrl-shift-k` elsewhere —
+or from the command-palette entry "Herdr Telescope: go to…". Opening it again closes it.
 
 - **Typing filters.** Words separated by spaces must all match. A word matches as a
   substring, or, if it is at least three letters, as letters in order inside one field
@@ -75,16 +75,16 @@ or from the command-palette entry "Telescope: go to…". Opening it again closes
 
 ## Built from
 
-- **No layout.** This is a mod only: `mods/telescope/mod.json` has `"place": "none"`,
-  title "Telescope", an overlay `{ "kind": "dialog", "width": 0.82, "height": 0.85 }`,
-  and a palette entry "Telescope: go to…" running `mod.open` with
-  `args: { "name": "telescope" }`. It uses no shipped mods and has no layout blocks,
+- **No layout.** This is a mod only: `mods/herdr-telescope/mod.json` has `"place": "none"`,
+  title "Herdr Telescope", an overlay `{ "kind": "dialog", "width": 0.82, "height": 0.85 }`,
+  and a palette entry "Herdr Telescope: go to…" running `mod.open` with
+  `args: { "name": "herdr-telescope" }`. It uses no shipped mods and has no layout blocks,
   pane props, art files or bundled fonts; program icons come from Herdr's own program
   table through `p.program.icon`/`tint`, drawn with `svg()` or `image()`.
 - **`keys.json` at the repo root** adds two global keys for merging into a person's
-  keys: `cmd-p` and `ctrl-shift-k`, both `mod.open:telescope`. `install.sh --bind` backs
+  keys: `cmd-p` and `ctrl-shift-k`, both `mod.open:herdr-telescope`. `install.sh --bind` backs
   up the person's keys.json first and replaces the old picker binding.
-- **`mods/telescope/main.js`** default-exports a `View`. It imports `View`, `div`, `svg`,
+- **`mods/herdr-telescope/main.js`** default-exports a `View`. It imports `View`, `div`, `svg`,
   `image` from `gpui-kit`; `v_flex`, `h_flex`, `InputState`, `Input`, `ScrollHandle` from
   `gpui-base`; `Screen` and style flags from `./vt.js`; and from `herdr`: `spaces`,
   `panes`, `focused`, `terminals`, `settings`, `theme`, `shared`, `home`, `props`,
@@ -99,13 +99,13 @@ or from the command-palette entry "Telescope: go to…". Opening it again closes
   `hc get --json` for terminal dimensions, `hc read --json` as a plain-text fallback,
   `hc attach --observe` through a `perl -e` wrapper that stops after the first paint
   goes quiet (8 s timeout).
-- **`mods/telescope/vt.js`** is a small VT parser/emulator: a grid of styled cells with
+- **`mods/herdr-telescope/vt.js`** is a small VT parser/emulator: a grid of styled cells with
   `Screen.write()`, cursor moves, erase/insert/delete, scroll regions, the alternate
   screen, combining and double-width characters, 16/256/truecolour SGR, and style flags.
   `lineRuns(y, cursorX)` supplies styled runs for drawing. Mouse, images and keyboard
   protocols are parsed and ignored.
 - **`test/vt.test.mjs`** and `package.json` run the emulator's unit tests with
-  `node test/vt.test.mjs`. `install.sh` copies `mods/telescope/*.js` and `mod.json`
+  `node test/vt.test.mjs`. `install.sh` copies `mods/herdr-telescope/*.js` and `mod.json`
   into the app home and runs `herdr-app check`.
 
 ## Watch out
@@ -128,7 +128,7 @@ or from the command-palette entry "Telescope: go to…". Opening it again closes
   line height is `max(10, round(font_size * 1.4 * terminal_line_height))`.
 - Space colours are the sidebar's `shared("space.colors")`: a hex value, a theme colour
   name or one of the six ANSI fallback marks. Missing values fall back to `accent`.
-- Share the mod as a folder called `mods/telescope`, not a bare `telescope/` folder:
+- Share the mod as a folder called `mods/herdr-telescope`, not a bare `telescope/` folder:
   Herdr's mod format expects `mods/<name>/`. Running `herdr-app check` inside a source
   folder creates `gpui-kit.d.ts` and `jsconfig.json` there; those are generated and
   should not be committed.
@@ -138,13 +138,13 @@ or from the command-palette entry "Telescope: go to…". Opening it again closes
 
 ## Done when
 
-- `herdr-app check ~/.config/herdr-app/mods/telescope` passes with no errors or stranded
+- `herdr-app check ~/.config/herdr-app/mods/herdr-telescope` passes with no errors or stranded
   timer warnings, and `herdr-app status` reports no file or mod errors.
 - `npm test` prints `all passed` for the VT emulator.
 - `./install.sh --bind` copies `main.js`, `vt.js` and `mod.json` into the app home,
-  writes a timestamped `keys.json.bak-telescope-*`, and leaves both `cmd-p` and
-  `ctrl-shift-k` bound to `mod.open:telescope`.
-- `herdr-app do mod.open --name telescope` shows an overlay with the search field and
+  writes a timestamped `keys.json.bak-herdr-telescope-*`, and leaves both `cmd-p` and
+  `ctrl-shift-k` bound to `mod.open:herdr-telescope`.
+- `herdr-app do mod.open --name herdr-telescope` shows an overlay with the search field and
   tree on the left and a "Preview" card on the right; `herdr-app shot preview.png`
   captures that frame at the window's pixel size.
 - Typing narrows the tree while keeping matching headings visible, arrow keys move only

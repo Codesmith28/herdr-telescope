@@ -1,10 +1,10 @@
 # herdr-telescope 🔭
 
 A quick "go to" picker for [Herdr](https://herdr.dev), in the spirit of Neovim's
-Telescope. Search your spaces, tabs and panes, preview the selected terminal in
+Herdr Telescope. Search your spaces, tabs and panes, preview the selected terminal in
 colour, then press Enter to jump there.
 
-![Telescope in Herdr](preview.png)
+![Herdr Telescope in Herdr](preview.png)
 
 ## Install
 
@@ -12,11 +12,11 @@ colour, then press Enter to jump there.
 ./install.sh --bind
 ```
 
-That copies the mod into `~/.config/herdr-app/mods/telescope`, saves a timestamped
+That copies the mod into `~/.config/herdr-app/mods/herdr-telescope`, saves a timestamped
 backup of `keys.json`, and points both `cmd-p` (macOS) and `ctrl-shift-k` (Linux and
-Windows) at Telescope, replacing the old picker binding.
+Windows) at Herdr Telescope, replacing the old picker binding.
 
-Prefer no key change? Run `./install.sh` and open **Telescope: go to…** from Herdr's
+Prefer no key change? Run `./install.sh` and open **Herdr Telescope: go to…** from Herdr's
 command palette. `HERDR_APP_HOME` can point the installer at another Herdr home.
 
 After editing the mod, run `./install.sh` again to reload it.
@@ -44,6 +44,6 @@ current cursor. Open it again to close it.
 - The preview is read-only: it never types into or resizes a terminal.
 - This mod runs `hc` and `perl` to read terminal screens, and app commands to jump
   between panes. No network requests, and no files read outside Herdr.
-- The mod is shared in Herdr's format: `mods/telescope/`, `keys.json`, `RECIPE.md`
+- The mod is shared in Herdr's format: `mods/herdr-telescope/`, `keys.json`, `RECIPE.md`
   and `preview.png` in this repo.
 - `npm test` runs the terminal-emulator tests.
